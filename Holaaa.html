@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Votación</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f0f2f5;
+    text-align:center;
+    padding:40px;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    max-width:420px;
+    margin:auto;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.candidato{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin:10px 0;
+}
+
+.candidato img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    border:none;
+    background:#007BFF;
+    color:white;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:disabled{
+    background:gray;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+<h2>Votación</h2>
+
+<div class="candidato">
+<input type="radio" name="voto" value="Mono">
+<img src="https://i.pravatar.cc/50?img=1">
+<label>Candidato el mono</label>
+</div>
+
+<div class="candidato">
+<input type="radio" name="voto" value="Loro">
+<img src="https://i.pravatar.cc/50?img=2">
+<label>Candidato el loro</label>
+</div>
+
+<div class="candidato">
+<input type="radio" name="voto" value="Roman">
+<img src="https://i.pravatar.cc/50?img=3">
+<label>Candidato Roman</label>
+</div>
+
+<div class="candidato">
+<input type="radio" name="voto" value="Chizi">
+<img src="https://i.pravatar.cc/50?img=4">
+<label>Candidato Chizi</label>
+</div>
+
+<button id="btn" onclick="votar()">Votar</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+// Revisar si ya votó
+if(localStorage.getItem("ya_voto")){
+    document.getElementById("msg").innerText="Ya votaste ✔";
+    document.getElementById("btn").disabled=true;
+}
+
+function votar(){
+let seleccionado = document.querySelector('input[name="voto"]:checked');
+
+if(!seleccionado){
+    document.getElementById("msg").innerText="Selecciona un candidato";
+    return;
+}
+
+// Guardar voto en el navegador
+localStorage.setItem("ya_voto", seleccionado.value);
+
+document.getElementById("msg").innerText="Votaste por: " + seleccionado.value;
+document.getElementById("btn").disabled=true;
+}
+</script>
+
+</body>
+</html>
